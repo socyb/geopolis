@@ -499,6 +499,7 @@ details.ficha[open] summary::after{content:"－"}
   }
 
   function openTeam(id) {
+    cancelRoll();
     teamId = id; state = load(id); block = "all"; current = null; viewing = null;
     const t = TEAMS[id];
     $("teamName").textContent = t.name;
@@ -522,6 +523,7 @@ details.ficha[open] summary::after{content:"－"}
   }
 
   function goHome() {
+    cancelRoll();
     teamId = null; timer.stop(); $("timerBtn").hidden = true;
     document.title = "Preguntas de entrevista · Geopolítica 1541";
     $("teamView").hidden = true; $("pickView").hidden = false;
@@ -579,7 +581,9 @@ details.ficha[open] summary::after{content:"－"}
     $("histCount").textContent = `${state.hist.length} de ${Q.length}`;
   }
 
-  function pickPerson(q, exclude) {
+  // `exclude` solo desempata entre quienes llevan menos preguntas;
+  // con `force` (botón «Otra persona») siempre se excluye.
+  function pickPerson(q, exclude, force) {
     const crew = TEAMS[teamId].crew;
     if (!crew.length) return null;
     let idx = crew.map((_, i) => i);
@@ -587,10 +591,12 @@ details.ficha[open] summary::after{content:"－"}
       const withRole = idx.filter(i => rolesOf(crew[i][1]).includes(q.role));
       if (withRole.length) idx = withRole;
     }
-    if (exclude != null && idx.length > 1) idx = idx.filter(i => i !== exclude);
+    if (force && exclude != null && idx.length > 1) idx = idx.filter(i => i !== exclude);
     const c = counts();
     const min = Math.min(...idx.map(i => c[i]));
-    return rand(idx.filter(i => c[i] === min));
+    let best = idx.filter(i => c[i] === min);
+    if (exclude != null && best.length > 1) best = best.filter(i => i !== exclude);
+    return rand(best);
   }
 
   function showEmpty(msg) {
@@ -626,7 +632,7 @@ details.ficha[open] summary::after{content:"－"}
   }
 
   function draw() {
-    if (!teamId) return;
+    if (!teamId || rollTimer) return;
     const done = asked();
     let pool = Q.filter(q => (block === "all" || q.block === block) && !done.has(q.n));
     if (!pool.length) {
@@ -643,15 +649,26 @@ details.ficha[open] summary::after{content:"－"}
     if (!timer.running) timer.start();
   }
 
+  let rollTimer = null;
+  function cancelRoll() {
+    if (!rollTimer) return;
+    clearInterval(rollTimer); rollTimer = null;
+    $("qcard").classList.remove("is-rolling");
+  }
   function roll(done) {
     const card = $("qcard");
     if (reduced) { done(); return; }
+    cancelRoll();
     card.classList.add("is-rolling");
     const num = $("qnum"); $("qmeta").hidden = false;
+    const forTeam = teamId, forState = state;
     let k = 0;
-    const tick = setInterval(() => {
+    rollTimer = setInterval(() => {
       num.textContent = 1 + Math.floor(Math.random() * Q.length);
-      if (++k >= 7) { clearInterval(tick); card.classList.remove("is-rolling"); done(); }
+      if (++k >= 7) {
+        cancelRoll();
+        if (teamId === forTeam && state === forState) done();
+      }
     }, 55);
   }
 
@@ -662,7 +679,7 @@ details.ficha[open] summary::after{content:"－"}
     if (crew.length < 2) return;
     // Quita la pregunta a quien la tenía y la pasa a otra persona.
     const prev = viewing.who; viewing.who = null;
-    let next = pickPerson(q, prev);
+    let next = pickPerson(q, prev, true);
     if (next == null || next === prev) next = (prev + 1) % crew.length;
     viewing.who = next; save(teamId, state); show(viewing, false);
   }
@@ -677,6 +694,7 @@ details.ficha[open] summary::after{content:"－"}
   function reset() {
     if (!teamId || !state.hist.length) return;
     if (!confirm(`¿Borrar las ${state.hist.length} preguntas que ya salieron para «${TEAMS[teamId].name}»?`)) return;
+    cancelRoll();
     state = { hist:[] }; save(teamId, state); block = "all";
     showEmpty("Toca «Sacar pregunta» para empezar."); renderSide(); renderChips(); timer.reset(teamId);
   }
@@ -750,7 +768,8 @@ details.ficha[open] summary::after{content:"－"}
     if (!teamId || e.metaKey || e.ctrlKey || e.altKey) return;
     const tag = (e.target.tagName || "").toLowerCase();
     if (tag === "input" || tag === "textarea") return;
-    if (e.key === " " || e.key === "ArrowRight" || (e.key === "Enter" && tag !== "button" && tag !== "summary")) { e.preventDefault(); draw(); }
+    const onControl = tag === "button" || tag === "summary";
+    if (e.key === "ArrowRight" || e.key === "PageDown" || ((e.key === " " || e.key === "Enter") && !onControl)) { e.preventDefault(); draw(); }
     else if (e.key === "r" || e.key === "R") follow();
     else if (e.key === "p" || e.key === "P") otherPerson();
     else if (e.key === "Escape") $("homeBtn").click();
