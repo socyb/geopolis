@@ -94,7 +94,8 @@ main{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:clamp(16px,2.4vw,3
 .pick-head h1 em{color:var(--guinda);font-style:italic;font-weight:600}
 .pick-head p{margin:0 0 1.4rem;color:var(--ink-soft);max-width:60ch}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,2vw,28px)}
-.day h2{font-family:var(--mono);font-weight:500;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem}
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin:0 0 .7rem}
+.day h2{font-family:var(--mono);font-weight:500;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
 .teams{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
 .team-btn{
   width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;text-align:left;
@@ -200,8 +201,7 @@ details.ficha[open] summary::after{content:"－"}
 .hist button:hover,.hist button.is-cur{background:var(--paper-2)}
 .hist .hn{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-align:right}
 .hist .hw{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
-#wipeBtn{color:var(--guinda);border-color:var(--guinda)}
-.wipe-row{margin:-.6rem 0 1.4rem}
+.wipe-day{color:var(--guinda);border-color:var(--guinda)}
 .linkbtn{border:0;background:none;padding:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--guinda);text-decoration:underline;text-underline-offset:3px;min-height:32px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:.7rem 1.1rem;border-radius:999px;font-weight:500;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:calc(100% - 32px);text-align:center}
@@ -225,7 +225,6 @@ details.ficha[open] summary::after{content:"－"}
       <div class="pick-head">
         <h1 id="pickTitle">¿A quién <em>le toca?</em></h1>
         <p>Elige el equipo. Las preguntas salen al azar de la guía de la entrevista y no se repiten con el mismo equipo.</p>
-        <p class="wipe-row"><button class="tbtn" type="button" id="wipeBtn" title="Borra las preguntas que ya salieron con todos los equipos">↺ <span class="lbl">Borrar todo y empezar de cero</span></button></p>
       </div>
       <div class="days" id="days"></div>
     </section>
@@ -472,7 +471,16 @@ details.ficha[open] summary::after{content:"－"}
     DAYS.forEach(d => {
       const sec = document.createElement("section");
       sec.className = "day";
-      const h = document.createElement("h2"); h.textContent = d.name; sec.appendChild(h);
+      const head = document.createElement("div"); head.className = "day-head";
+      const h = document.createElement("h2"); h.textContent = d.name; head.appendChild(h);
+      const day = d.name.split(" · ")[0];
+      const w = document.createElement("button");
+      w.type = "button"; w.className = "tbtn wipe-day";
+      w.title = `Borra las preguntas que ya salieron con los equipos del ${day.toLowerCase()}. Los demás días no se tocan.`;
+      w.textContent = "↺ Empezar de cero este día";
+      w.setAttribute("aria-label", `Empezar de cero el ${day.toLowerCase()}`);
+      w.addEventListener("click", () => wipeDay(d));
+      head.appendChild(w); sec.appendChild(head);
       const ul = document.createElement("ul"); ul.className = "teams";
       d.teams.forEach(([id, hr]) => {
         const t = TEAMS[id], st = load(id);
@@ -702,16 +710,17 @@ details.ficha[open] summary::after{content:"－"}
     showEmpty("Toca «Sacar pregunta» para empezar."); renderSide(); renderChips(); timer.reset(teamId);
   }
 
-  function wipeAll() {
-    const ids = Object.keys(TEAMS);
+  function wipeDay(d) {
+    const day = d.name.split(" · ")[0];
+    const ids = d.teams.map(([id]) => id);
     const total = ids.reduce((n, id) => n + load(id).hist.length, 0);
-    if (!total) { toast("Ya está todo en cero."); return; }
+    if (!total) { toast(`El ${day.toLowerCase()} ya está en cero.`); return; }
     const conEquipo = ids.filter(id => load(id).hist.length).length;
     const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-    if (!confirm(`¿Borrar todo y empezar de cero? Se pierden ${pl(total, "pregunta", "preguntas")} de ${pl(conEquipo, "equipo", "equipos")}.`)) return;
+    if (!confirm(`¿Empezar de cero el ${day.toLowerCase()}? Se pierden ${pl(total, "pregunta", "preguntas")} de ${pl(conEquipo, "equipo", "equipos")} de ese día. Los demás días se quedan como están.`)) return;
     ids.forEach(id => { try { localStorage.removeItem(KEY + id); } catch (e) {} });
-    renderPick(); window.scrollTo(0, 0);
-    toast("Listo: todo en cero.");
+    renderPick();
+    toast(`Listo: ${day.toLowerCase()} en cero.`);
   }
 
   /* ── Cronómetro ─────────────────────────────────────────────────── */
@@ -777,7 +786,6 @@ details.ficha[open] summary::after{content:"－"}
   $("followBtn").addEventListener("click", follow);
   $("otherBtn").addEventListener("click", otherPerson);
   $("resetBtn").addEventListener("click", reset);
-  $("wipeBtn").addEventListener("click", wipeAll);
   $("timerBtn").addEventListener("click", () => timer.toggle());
 
   document.addEventListener("keydown", e => {
