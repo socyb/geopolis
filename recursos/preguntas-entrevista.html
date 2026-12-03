@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c1123f">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Preguntas de entrevista · Geopolítica 1541</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c1123f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f6f1e6' stroke-width='1.4'/%3E%3Cpath d='M16 5l3 11 11 0-11 3-3 11-3-11-11-3 11 0z' fill='%23f6f1e6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --paper:#f6f1e6; --paper-2:#efe8d9; --card:#fffcf6;
+  --ink:#16202c; --ink-soft:#33415a; --muted:#5f6c7e; --line:#d9cfba; --edge:#16202c;
+  --grid:rgba(22,32,44,.055);
+  --guinda:#c1123f; --cobalt:#1a49c9; --teal:#0f7a70; --amber:#a86f05; --plum:#7c3f6d;
+  --tint-red:#fbe3e7; --tint-blue:#e4ecff; --tint-teal:#dcf1ec; --tint-amber:#fbeed2; --tint-plum:#f4e7f1;
+  --on-accent:#fffcf6;
+  --shadow:6px 6px 0 var(--edge); --shadow-sm:4px 4px 0 var(--edge); --shadow-xs:3px 3px 0 var(--edge);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --radius:16px; --radius-sm:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1620; --paper-2:#131e2a; --card:#17232f;
+    --ink:#eef3f9; --ink-soft:#c6d3e2; --muted:#93a4b9; --line:#31435a; --edge:#050b12;
+    --grid:rgba(255,255,255,.045);
+    --guinda:#ff5573; --cobalt:#83a8ff; --teal:#4fd0bf; --amber:#f2c257; --plum:#d68fc4;
+    --tint-red:#341a23; --tint-blue:#17233f; --tint-teal:#0f2c2a; --tint-amber:#332711; --tint-plum:#2d1c2b;
+    --on-accent:#0e1620;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1620; --paper-2:#131e2a; --card:#17232f;
+  --ink:#eef3f9; --ink-soft:#c6d3e2; --muted:#93a4b9; --line:#31435a; --edge:#050b12;
+  --grid:rgba(255,255,255,.045);
+  --guinda:#ff5573; --cobalt:#83a8ff; --teal:#4fd0bf; --amber:#f2c257; --plum:#d68fc4;
+  --tint-red:#341a23; --tint-blue:#17233f; --tint-teal:#0f2c2a; --tint-amber:#332711; --tint-plum:#2d1c2b;
+  --on-accent:#0e1620;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  font-size:clamp(16px,1.15vw + .5vh,20px);line-height:1.4;
+  min-height:100dvh;display:flex;flex-direction:column;
+}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+[hidden]{display:none !important}
+.mono{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+
+/* ── Barra ─────────────────────────────────────────────────────────── */
+.bar{
+  position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.6rem;
+  padding:.6rem max(16px,env(safe-area-inset-left)) .6rem max(16px,env(safe-area-inset-right));
+  background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--edge);
+}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0;margin-right:auto;background:none;border:0;padding:0;text-align:left}
+.brand svg{width:34px;height:34px;flex:none}
+.brand strong{display:block;font-family:var(--display);font-weight:900;font-size:1.05rem;letter-spacing:-.02em;line-height:1.1}
+.brand small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:0 .8rem;
+  border:2px solid var(--edge);border-radius:999px;background:var(--card);font-weight:700;font-size:.85rem;
+  box-shadow:var(--shadow-xs);transition:transform .12s,box-shadow .12s;
+}
+.tbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+.tbtn[aria-pressed="true"]{background:var(--amber);color:var(--on-accent)}
+.timer{font-family:var(--mono);font-size:1rem;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.timer.is-warn{background:var(--tint-amber)}
+.timer.is-over{background:var(--guinda);color:var(--on-accent)}
+.tbtn .lbl{display:inline}
+@media (max-width:720px){ .tbtn .lbl{display:none} .brand small{display:none} }
+@media (max-width:560px){ .brand > span{display:none} }
+
+main{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:clamp(16px,2.4vw,32px) max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
+
+/* ── Selector de equipos ───────────────────────────────────────────── */
+.pick-head h1{font-family:var(--display);font-weight:900;font-size:clamp(2rem,4.2vw,3.6rem);letter-spacing:-.03em;line-height:1;margin:0 0 .3em}
+.pick-head h1 em{color:var(--guinda);font-style:italic;font-weight:600}
+.pick-head p{margin:0 0 1.4rem;color:var(--ink-soft);max-width:60ch}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(16px,2vw,28px)}
+.day h2{font-family:var(--mono);font-weight:500;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem}
+.teams{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.team-btn{
+  width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;text-align:left;
+  padding:.85rem 1rem;min-height:64px;border:2px solid var(--edge);border-radius:var(--radius);background:var(--card);
+  box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s;
+}
+.team-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+.team-btn .hr{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.team-btn .nm{font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,1.6vw,1.4rem);letter-spacing:-.01em;line-height:1.15}
+.team-btn .nm small{display:block;font-family:var(--sans);font-weight:400;font-size:.78rem;color:var(--muted);margin-top:.15rem}
+.team-btn .prog{font-family:var(--mono);font-size:.75rem;padding:.25rem .55rem;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
+.team-btn .prog.is-on{border-color:var(--teal);background:var(--tint-teal);color:var(--ink)}
+
+/* ── Vista del equipo ──────────────────────────────────────────────── */
+.stage{display:grid;gap:clamp(16px,2vw,28px);grid-template-columns:1fr}
+@media (min-width:1000px){ .stage{grid-template-columns:minmax(0,1fr) clamp(280px,24vw,360px)} }
+.team-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem;margin:0 0 .8rem}
+.team-title h1{font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,3vw,2.6rem);letter-spacing:-.03em;line-height:1.02;margin:0}
+.team-title .slot{font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+.qcard{
+  position:relative;border:3px solid var(--edge);border-radius:calc(var(--radius) + 4px);background:var(--card);box-shadow:var(--shadow);
+  padding:clamp(18px,min(2.6vw,4vh),44px);min-height:clamp(240px,40vh,560px);display:flex;flex-direction:column;
+  border-top-width:14px;border-top-color:var(--accent,var(--edge));
+}
+.qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin-bottom:clamp(12px,2vh,24px)}
+.qblock{font-family:var(--mono);font-size:clamp(.72rem,.9vw,.9rem);letter-spacing:.14em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;background:var(--accent-tint,var(--paper-2));color:var(--ink);border:1.5px solid var(--accent,var(--line))}
+.qsub{font-family:var(--mono);font-size:clamp(.72rem,.9vw,.9rem);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qnum{margin-left:auto;font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,2.6vw,2.6rem);line-height:1;color:var(--accent,var(--ink));font-variant-numeric:tabular-nums}
+.qnum .star{color:var(--amber);margin-right:.15em}
+.qtext{
+  font-family:var(--display);font-weight:600;letter-spacing:-.015em;line-height:1.16;margin:0;
+  font-size:clamp(1.6rem,2.1vw + 2.2vh,4rem);text-wrap:balance;
+}
+.qtext.is-empty{color:var(--muted);font-weight:400;font-style:italic}
+.qnote{margin:.9rem 0 0;font-size:clamp(.85rem,1vw,1rem);color:var(--ink-soft);display:flex;gap:.5rem;align-items:flex-start}
+.qnote b{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--plum);padding-top:.15rem;white-space:nowrap}
+.who{
+  margin-top:auto;padding-top:clamp(14px,2.4vh,28px);display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;
+}
+.who-lbl{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.who-name{font-family:var(--sans);font-weight:700;font-size:clamp(1.25rem,1.9vw,2rem);line-height:1.1}
+.who-role{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.who .tbtn{margin-left:auto}
+.follow{
+  margin-top:clamp(12px,2vh,20px);padding:.8rem 1rem;border:2px dashed var(--plum);border-radius:var(--radius-sm);background:var(--tint-plum);
+  display:flex;gap:.8rem;align-items:baseline;
+}
+.follow b{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);white-space:nowrap}
+.follow span{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,2vw,2.1rem);line-height:1.15}
+
+.qcard.is-rolling .qtext,.qcard.is-rolling .who,.qcard.is-rolling .qnote{opacity:.18;filter:blur(2px)}
+.qcard.is-in .qtext{animation:rise .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.qcard.is-in .qtext{animation:none}.qcard.is-rolling .qtext{filter:none}}
+
+.controls{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:.8rem;margin-top:clamp(12px,2vh,22px);padding:.7rem 0 max(.7rem,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 22%)}
+.big{
+  flex:1 1 260px;min-height:clamp(60px,9vh,80px);display:inline-flex;align-items:center;justify-content:center;gap:.7rem;padding:.6rem 1.4rem;
+  border:3px solid var(--edge);border-radius:var(--radius);font-weight:700;font-size:clamp(1.1rem,1.5vw,1.45rem);
+  box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s;
+}
+.big:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+.big.primary{background:var(--guinda);color:var(--on-accent)}
+.big.second{background:var(--card);flex:0 1 240px}
+@media (max-width:560px){ .big{flex:1 1 100%} .big.second{flex:1 1 100%;min-height:52px} }
+.big kbd{font-family:var(--mono);font-size:.7rem;padding:.15rem .4rem;border:1.5px solid currentColor;border-radius:6px;opacity:.7}
+@media (hover:none){ .big kbd{display:none} }
+
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.45rem;min-height:48px;padding:.35rem .95rem;border:2px solid var(--edge);border-radius:999px;
+  background:var(--card);font-weight:500;font-size:.92rem;transition:background .15s;
+}
+.chip .n{font-family:var(--mono);font-size:.72rem;min-width:1.6em;text-align:center;padding:.1rem .35rem;border-radius:999px;background:var(--paper-2)}
+.chip .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--c,var(--ink));flex:none}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip[aria-pressed="true"] .n{background:var(--paper);color:var(--ink)}
+.chip.is-done{opacity:.5}
+.chips-lbl{width:100%;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:-.1rem}
+
+/* ── Panel lateral ─────────────────────────────────────────────────── */
+.side{display:grid;gap:1rem;align-content:start}
+.panel{border:2px solid var(--edge);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow-xs);padding:1rem 1.1rem}
+.panel h2{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem;display:flex;justify-content:space-between;gap:.5rem}
+.crew{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.crew li{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;align-items:baseline;padding:.35rem .5rem;border-radius:8px}
+.crew li.is-now{background:var(--tint-amber);outline:2px solid var(--amber)}
+.crew .nm{font-weight:700;font-size:.95rem;line-height:1.2}
+.crew .rl{grid-column:1;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.crew .ct{grid-row:1 / span 2;grid-column:2;align-self:center;font-family:var(--mono);font-size:.78rem;min-width:2em;text-align:center;padding:.15rem .4rem;border-radius:999px;background:var(--paper-2)}
+.crew .ct.is-zero{background:var(--tint-red);color:var(--guinda)}
+.empty-note{margin:0;color:var(--muted);font-size:.9rem}
+details.ficha summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:36px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+details.ficha summary::-webkit-details-marker{display:none}
+details.ficha summary::after{content:"＋";font-size:1rem}
+details.ficha[open] summary::after{content:"－"}
+.ficha dl{margin:.6rem 0 0;display:grid;gap:.6rem}
+.ficha dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ficha dd{margin:.1rem 0 0;font-size:.9rem}
+.hist{margin:0;padding:0;list-style:none;display:grid;gap:.3rem;max-height:40vh;overflow:auto}
+.hist button{width:100%;text-align:left;display:grid;grid-template-columns:2.2em 1fr;gap:.5rem;align-items:baseline;padding:.4rem .5rem;border:0;border-radius:8px;background:none;font-size:.88rem;line-height:1.25}
+.hist button:hover,.hist button.is-cur{background:var(--paper-2)}
+.hist .hn{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-align:right}
+.hist .hw{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
+#wipeBtn{color:var(--guinda);border-color:var(--guinda)}
+.wipe-row{margin:-.6rem 0 1.4rem}
+.linkbtn{border:0;background:none;padding:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--guinda);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:.7rem 1.1rem;border-radius:999px;font-weight:500;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.toast.is-on{opacity:1}
+</style>
+</head>
+<body>
+  <header class="bar">
+    <button class="brand" type="button" id="homeBtn" aria-label="Ver todos los equipos">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--guinda)"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="var(--paper)" stroke-width="1.3" opacity=".65"/><path d="M16 4.5l3.1 11.4L30.5 19l-11.4 3.1L16 33.5 12.9 22.1 1.5 19l11.4-3.1z" fill="var(--paper)"/></svg>
+      <span><strong>Preguntas de entrevista</strong><small>Trabajo final · Etapa 4 · 1541</small></span>
+    </button>
+    <button class="tbtn timer" type="button" id="timerBtn" hidden title="Tiempo con este equipo. Toca para pausar o seguir." aria-label="Cronómetro">00:00</button>
+    <button class="tbtn" type="button" id="starBtn" aria-pressed="true" title="Sacar primero las preguntas imprescindibles (★)">★<span class="lbl">Imprescindibles primero</span></button>
+    <button class="tbtn" type="button" id="themeBtn" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
+    <button class="tbtn" type="button" id="fsBtn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+  </header>
+
+  <main>
+    <section id="pickView" aria-labelledby="pickTitle">
+      <div class="pick-head">
+        <h1 id="pickTitle">¿A quién <em>le toca?</em></h1>
+        <p>Elige el equipo. Las preguntas salen al azar de la guía de la entrevista y no se repiten con el mismo equipo.</p>
+        <p class="wipe-row"><button class="tbtn" type="button" id="wipeBtn" title="Borra las preguntas que ya salieron con todos los equipos">↺ <span class="lbl">Borrar todo y empezar de cero</span></button></p>
+      </div>
+      <div class="days" id="days"></div>
+    </section>
+
+    <section id="teamView" hidden aria-labelledby="teamName">
+      <div class="stage">
+        <div>
+          <div class="team-title">
+            <h1 id="teamName"></h1>
+            <span class="slot" id="teamSlot"></span>
+          </div>
+
+          <article class="qcard" id="qcard" aria-live="polite">
+            <div class="qmeta" id="qmeta" hidden>
+              <span class="qblock" id="qblock"></span>
+              <span class="qsub" id="qsub"></span>
+              <span class="qnum" id="qnum"></span>
+            </div>
+            <p class="qtext is-empty" id="qtext">Toca «Sacar pregunta» para empezar.</p>
+            <p class="qnote" id="qnote" hidden><b>Hoja A</b><span id="qnoteText"></span></p>
+            <div class="who" id="who" hidden>
+              <span class="who-lbl">Contesta</span>
+              <span class="who-name" id="whoName"></span>
+              <span class="who-role" id="whoRole"></span>
+              <button class="tbtn" type="button" id="otherBtn" title="Elegir a otra persona (tecla P)">↻ <span class="lbl">Otra persona</span></button>
+            </div>
+            <div class="follow" id="follow" hidden><b>Repregunta</b><span id="followText"></span></div>
+          </article>
+
+          <div class="controls">
+            <button class="big primary" type="button" id="drawBtn">🎲 Sacar pregunta <kbd>espacio</kbd></button>
+            <button class="big second" type="button" id="followBtn">↳ Repregunta <kbd>R</kbd></button>
+          </div>
+
+          <div class="chips" id="chips" role="group" aria-label="De qué bloque sale la pregunta">
+            <span class="chips-lbl">Sacar de</span>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Datos del equipo">
+          <section class="panel">
+            <h2><span>Tripulación</span><span>Preguntas</span></h2>
+            <ul class="crew" id="crew"></ul>
+            <p class="empty-note" id="crewEmpty" hidden>No tengo la lista de integrantes de este equipo. Pregunta a alguien que no haya hablado.</p>
+          </section>
+          <section class="panel">
+            <details class="ficha" id="ficha">
+              <summary title="Su pregunta, caso y concepto. No la muestres en el proyector.">Ficha del equipo</summary>
+              <dl id="fichaList"></dl>
+            </details>
+          </section>
+          <section class="panel">
+            <h2><span>Ya preguntadas</span><span id="histCount">0 de 41</span></h2>
+            <ol class="hist" id="hist"></ol>
+            <p class="empty-note" id="histEmpty">Todavía ninguna.</p>
+            <p style="margin:.6rem 0 0"><button class="linkbtn" type="button" id="resetBtn">Empezar de nuevo con este equipo</button></p>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ── Bloques de la guía ─────────────────────────────────────────── */
+  const BLOCKS = [
+    { key:"apertura", name:"Apertura",               c:"--cobalt", t:"--tint-blue"  },
+    { key:"pregunta", name:"La pregunta",            c:"--guinda", t:"--tint-red"   },
+    { key:"decision", name:"Con decisión",           c:"--amber",  t:"--tint-amber" },
+    { key:"lente",    name:"Con lente",              c:"--teal",   t:"--tint-teal"  },
+    { key:"fuentes",  name:"Estado del arte y fuentes", c:"--teal", t:"--tint-teal" },
+    { key:"roles",    name:"Una por rol",            c:"--plum",   t:"--tint-plum"  },
+    { key:"ia",       name:"Uso de IA",              c:"--cobalt", t:"--tint-blue"  },
+    { key:"cierre",   name:"Cierre",                 c:"--guinda", t:"--tint-red"   }
+  ];
+  const BY_KEY = Object.fromEntries(BLOCKS.map(b => [b.key, b]));
+
+  const ROLE_NAME = {
+    capitan:"Capitán o capitana", cartografo:"Cartógrafo o cartógrafa",
+    archivista:"Archivista", vigia:"Vigía", relator:"Relator o relatora"
+  };
+
+  /* ── Las 41 preguntas de la guía ────────────────────────────────── */
+  const Q = [
+    [1,"apertura","",true,"Sin ver el PDF: ¿qué pregunta responde su trabajo y cuál es su respuesta, en dos frases?"],
+    [2,"apertura","",false,"Si se lo explicaran a alguien de primer semestre en un minuto, ¿cómo lo dirían?"],
+    [3,"apertura","",false,"¿Por qué eligieron este formato? ¿Qué les permitió hacer que otro no?"],
+    [4,"apertura","",false,"¿Qué parte del trabajo les costó más y por qué?"],
+    [5,"pregunta","Abierta",false,"¿Se puede contestar con un sí o un no? Si alguien la contesta en una línea, ¿qué se pierde?"],
+    [6,"pregunta","Acotada",true,"¿Quién, dónde y desde cuándo? ¿Por qué ese periodo y no otro?"],
+    [7,"pregunta","Acotada",false,"¿Qué dejaron fuera a propósito para que el trabajo cupiera?"],
+    [8,"pregunta","Con tensión",false,"¿Quién gana y quién pierde? ¿Quién depende de quién?"],
+    [9,"pregunta","Con tensión",false,"Si las cosas siguen como están, ¿quién paga el costo?"],
+    [10,"decision","Decisión de negocios",true,"¿Quién usaría su respuesta y para decidir qué? Pónganle nombre: una empresa, un sector, una dependencia."],
+    [11,"decision","Decisión de negocios",true,"Si esa empresa les diera cinco minutos, ¿qué le recomendarían hacer el lunes?"],
+    [12,"pregunta","Con evidencia",false,"¿Cuál es el dato o el documento más fuerte que tienen? ¿De dónde salió?"],
+    [13,"pregunta","Con evidencia",false,"¿Qué dato les hubiera gustado tener y no encontraron?"],
+    [14,"lente","Lente y fuentes",true,"¿Qué concepto geopolítico explica su caso y de quién es (Dodds, Hobsbawm, Farrell y Newman, Rodríguez Urbina, McGee u otro)?"],
+    [15,"lente","Lente y fuentes",true,"Explíquenme ese concepto sin usar la palabra que lo nombra. ¿Qué ven en el caso con él que sin él no verían?"],
+    [16,"pregunta","Cómo cambió",true,"¿En qué cambió su pregunta desde la ficha del 15 de octubre? ¿Qué los hizo cambiarla?"],
+    [17,"pregunta","Cómo cambió",false,"¿Qué les dijo el equipo vigía que revisó su pregunta, y qué hicieron con eso?"],
+    [18,"fuentes","",false,"¿Quién ya había estudiado su pregunta? ¿En qué coinciden esos autores y en qué discuten?"],
+    [19,"fuentes","",false,"¿Qué parte del mapa seguía en blanco? ¿Su trabajo llena algo de ese hueco?"],
+    [20,"fuentes","",true,"¿Cuál es la fuente académica que más les sirvió? ¿Qué argumenta, en sus palabras?"],
+    [21,"fuentes","",true,"¿Qué encontraron en esta fuente? ¿Dónde la usan? ¿Cómo dieron con ella?","Di en voz alta la referencia 1 o la 2 de la hoja A."],
+    [22,"fuentes","",true,"¿Qué quiere decir esta frase? ¿De qué fuente sale?","Lee la frase del estado del arte que anotaste en la hoja A."],
+    [23,"fuentes","",false,"¿Qué fuentes son del caso y cuáles del concepto? ¿Tienen de las dos capas?"],
+    [24,"fuentes","",false,"¿Alguna fuente resultó no existir, estar mal citada o decir otra cosa? ¿Cómo lo comprobaron?"],
+    [25,"fuentes","",false,"Si su caso es de 2025 o 2026, ¿cómo compensaron que todavía no haya investigación académica sobre él?"],
+    [26,"roles","capitan",false,"¿Cómo se repartieron el trabajo? ¿Dónde se atoró el equipo y cómo lo resolvieron?"],
+    [27,"roles","cartografo",false,"Pongan el problema en el mapa: ¿dónde pasa, cuánto pesa y desde cuándo?"],
+    [28,"roles","cartografo",false,"¿De dónde sale la cifra o la gráfica principal? ¿Qué limitaciones tiene?"],
+    [29,"roles","archivista",false,"¿Qué estilo de cita usaron y por qué? ¿Cómo guardaron las fuentes durante el semestre?"],
+    [30,"roles","archivista",false,"¿Hay alguna fuente en la lista que no esté citada en el texto, o al revés?"],
+    [31,"roles","vigia",true,"¿Cuál es el argumento más fuerte en contra de su conclusión?"],
+    [32,"roles","vigia",false,"¿Qué evidencia, si apareciera mañana, los obligaría a cambiar la respuesta?"],
+    [33,"roles","relator",false,"¿Qué discusión del equipo no quedó en el texto final y por qué?"],
+    [34,"roles","relator",false,"¿Qué párrafo reescribieron más veces?"],
+    [35,"ia","Puerta de autoría",true,"¿Usaron algún asistente de IA? ¿Para qué parte: buscar, resumir, traducir, redactar, revisar?"],
+    [36,"ia","Puerta de autoría",false,"¿Qué les propuso que decidieron no usar? ¿Por qué?"],
+    [37,"ia","Puerta de autoría",false,"¿Les dio alguna referencia que luego no pudieron encontrar?"],
+    [38,"cierre","Autocrítica",false,"¿Cuál es el hallazgo que más los sorprendió?"],
+    [39,"cierre","Autocrítica",true,"¿Cuál es el principal límite de su trabajo?"],
+    [40,"cierre","Autocrítica",false,"Si tuvieran un semestre más, ¿qué investigarían después?"],
+    [41,"cierre","Autocrítica",false,"¿Qué se llevan de este trabajo para su carrera en Negocios Internacionales?"]
+  ].map(([n, block, sub, star, text, note]) => ({ n, block, sub, star, text, note,
+      role: block === "roles" ? sub : null }));
+  const Q_BY_N = Object.fromEntries(Q.map(q => [q.n, q]));
+
+  const FOLLOW = [
+    "¿Por ejemplo?",
+    "¿Cómo lo saben? ¿Según quién?",
+    "¿Y eso qué cambia para la empresa?",
+    "¿Me lo dices con tus palabras, sin leer?",
+    "¿Qué diría alguien que no está de acuerdo?",
+    "¿Esto lo leyeron completo o solo el resumen?"
+  ];
+
+  /* ── Equipos y horario (1 y 3 de diciembre) ─────────────────────── */
+  const DAYS = [
+    { name:"Martes 1 de diciembre · A-004", teams:[
+      ["l-m","09:00"],["hijos","09:15"],["escuadron","09:45"],["navegantes","10:00"],
+      ["geopoliticos","10:15"],["geopoloboings","10:30"],["agentes","10:45"]
+    ]},
+    { name:"Jueves 3 de diciembre · A-101", teams:[
+      ["comite","09:00"],["dormilones","09:15"],["tantalias","09:30"],["socrates","09:45"],["saucedo","10:00"]
+    ]}
+  ];
+
+  const TEAMS = {
+    "l-m": { name:"De la «L» a la «M»",
+      q:"¿En qué medida la cadena de valor del aguacate y limón en México se ve afectada tras la designación del LNFM como organización terrorista extranjera impuesto por EE.UU en 2025?",
+      caso:"La Nueva Familia Michoacana y los productores de limón y aguacate · Michoacán, México · 2025-2026",
+      concepto:"Quién nombra la amenaza · Dodds",
+      crew:[["Camila Rebeca Muñoz Montalvo","Capitana"],["Ángel Azael Flores Castillo","Cartógrafo"],["Ximena Yatzel Maldonado Martínez","Archivista"],["Fernanda Daniela Calzada Fuentes","Vigía"],["Maura Zoe Ochoa Munguía","Relatora"]] },
+    "hijos": { name:"Los hijos de la Globalización",
+      q:"¿Cómo logra Estados Unidos financiar y sostener militarmente a Israel mediante la ayuda financiera, la exportación de armas y los acuerdos bilaterales para llevar a cabo su disputa por el territorio de Palestina en el periodo de 2023-2026, y cuáles son las consecuencias legales y geopolíticas de ese apoyo?",
+      caso:"EE. UU. · Palestina · 2019-2026", concepto:"Interdependencia armada · Farrell y Newman",
+      crew:[["Estrella Guadalupe Cazañas López","Vigía"],["Gala Sofía Escalante Díaz","Capitana"],["Renata José Olvera","Relatora"],["Ximena López Patoni Pérez","Relatora"],["Alejandra Martínez Núñez","Cartógrafa"],["Celia Fernanda Ojeda Bautista","Cartógrafa"],["Andrés Alejandro Vázquez Salas","Archivista"]] },
+    "escuadron": { name:"Escuadrón desarme de bombas",
+      q:"¿En qué medida el interés económico de Estados Unidos por el control del estrecho de Ormuz altera el mercado internacional de energía y repercute en los costos energético-comerciales de México dentro del orden económico internacional durante 2026?",
+      caso:"EUA · Estrecho de Ormuz · 2026", concepto:"Interdependencia armada · Farrell y Newman",
+      crew:[["Rosa Itzel Dámaso Paz","Capitana"],["Luis Arturo Anguiano Alquicira","Archivista"],["Fátima Tinajero Zambrano","Vigía"],["Juan Pablo Alfonso Dionicio Ocampo","Cartógrafo"],["Emiliano González Agustín","Cartógrafo"],["Ecker Ricardo Marmolejo Rentería","Relator"],["Emilio Medina Quiroz","Cartógrafo"]] },
+    "navegantes": { name:"Navegantes de Ormuz",
+      q:"¿Cómo moldean los mecanismos de coerción financiera y las sanciones de la interdependencia armada las decisiones de las navieras internacionales frente al riesgo de cierre en el Estrecho de Ormuz?",
+      caso:"Gigantes navieros y aseguradoras globales de riesgo marítimo · Estrecho de Ormuz, Golfo Pérsico · 2024-2026",
+      concepto:"Interdependencia armada · Farrell y Newman",
+      crew:[["Karol Iraís López Cervantes",""],["Daniela Osorio Medina",""]] },
+    "geopoliticos": { name:"Geopolíticos",
+      q:"¿Cómo está transformando Estados Unidos y Rusia la competencia geopolítica por el Ártico y las perspectivas del comercio marítimo internacional?",
+      caso:"Rusia, Estados Unidos · El Ártico · 2026", concepto:"Poder estructural · Susan Strange",
+      crew:[["Natalia Briones Martínez","Capitana"],["Miguel Ángel Escalera Cruz","Archivista"],["Arturo González Castro","Archivista"],["Julia Regina Reyes López","Cartógrafa"],["Gerardo Manuel Rosales González","Vigía"],["Daniel Paul Zamorano Brito","Relator"]] },
+    "geopoloboings": { name:"Geopoloboings",
+      q:"¿Cómo afectó la guerra Rusia-Ucrania y las sanciones a Rusia a los productores agrícolas de México por el encarecimiento de fertilizantes entre 2022 y 2023, y qué estrategias de abastecimiento y producción nacional reducirían esa exposición?",
+      caso:"Rusia, Ucrania, productores agrícolas mexicanos · México · 2022-2023", concepto:"Interdependencia asimétrica · McGee",
+      crew:[["Paula Iraís Barrios Arellano",""],["Ángel Adrián Jaramillo Bolaños",""],["Valentina Lemus Aguilar",""],["Diego Fidel Mandujano Sánchez",""],["Diego Alejandro Mendoza Rojas",""],["Gabriel Rivera Jiménez",""],["Emilio Salgado Torres",""],["Valentina Viñas Flemate",""]] },
+    "agentes": { name:"Los agentes del cambio",
+      q:"¿En qué medida el despliegue de la infraestructura estratégica en Querétaro impulsado desde 2024 prioriza el crecimiento económico de los centros de datos por encima de las necesidades básicas de la población, generando una crisis social en recortes de agua y luz?",
+      caso:"Gobierno · Querétaro · 2024-2027", concepto:"Imperio informal · Hobsbawm",
+      crew:[["Fátima Pacheco Hernández","Capitana y relatora"],["Camila Perales Maldonado","Cartógrafa y vigía"],["André Eduardo Moncada Salazar","Archivista"]] },
+    "comite": { name:"Comité de Protección de los Derechos Internacionales (CPDI)",
+      q:"¿Cómo el gobierno talibán y sus ideologías están afectando los derechos de las mujeres y las relaciones diplomáticas que podría establecer Afganistán a partir del 2021?",
+      caso:"Derechos de mujeres · Afganistán · 2021-2026", concepto:"Cuellos de botella · Farrell y Newman",
+      crew:[["María Fernanda Cárdenas Marmolejo","Relatora"],["Raquel Izabella Flamenco Aguirre","Cartógrafo"],["Regina Galindo Hernández","Cartógrafo"],["Carolina Huerta Loredo","Archivista"],["Natalia Pantoja González","Capitana"],["Fernanda Paola Pérez Pineda","Capitana"],["Mariana Mariel Remigio Zetina","Vice vigía"],["Marcelo Uribe Chávez","Vigía"]] },
+    "dormilones": { name:"Dormilones",
+      q:"¿Cómo la caída de la URSS y la caída de las Torres Gemelas favorecieron para que Estados Unidos se terminara de posicionar como un país imperialista moderno?",
+      caso:"Estados Unidos · EUA, Rusia, China · 1991-2001", concepto:"Imperio informal · Hobsbawm",
+      crew:[["Perla Athziri Coria Rivas","Vigía"],["Marisol Mayoral González","Capitana y relatora"],["Fátima Alejandra Muñoz Oliver","Archivista"],["Pedro Rincón Pérez","Cartógrafo"]] },
+    "tantalias": { name:"Tantalias",
+      q:"¿Cómo influyó la insuficiencia o ineficacia de la seguridad pública en Sudáfrica entre 2020 y 2024 en el aumento de la inversión privada empresarial en seguridad y qué consecuencias económicas y sociales tiene que la protección contra el delito recaiga en la capacidad financiera de cada empresa?",
+      caso:"Estado sudafricano, policía pública, empresas y proveedores de seguridad privada · Sudáfrica · 2020-2024",
+      concepto:"Ensamblajes de seguridad global · Abrahamsen y Williams",
+      crew:[["Tere Adriana Camacho Reynoso","Capitana"],["Valeria Ruiz Méndez","Vigía"],["Emily Grecia Salas García","Relatora"],["Grecia Elizabeth Vázquez Patiño","Cartógrafa"]] },
+    "socrates": { name:"Sócrates", q:"", caso:"", concepto:"",
+      crew:[["Lianet",""],["Jana",""],["Carla Cureño",""]] },
+    "saucedo": { name:"El filósofo autista",
+      q:"¿Cuáles serán las repercusiones a futuro en la industria musical provocadas por las posturas geopolíticas de los artistas de la industria?",
+      caso:"Artistas musicales · El mundo · 1980-2026", concepto:"Imperio informal · Hobsbawm",
+      crew:[["Arturo David Saucedo Salazar","Trabajo individual"]] }
+  };
+
+  const SLOT = {};
+  DAYS.forEach(d => d.teams.forEach(([id, h]) => { SLOT[id] = `${d.name.split(" · ")[0]} · ${h}`; }));
+
+  const rolesOf = label => {
+    const s = (label || "").toLowerCase();
+    if (s.includes("individual")) return Object.keys(ROLE_NAME);
+    const r = [];
+    if (s.includes("capit")) r.push("capitan");
+    if (s.includes("cart")) r.push("cartografo");
+    if (s.includes("archiv")) r.push("archivista");
+    if (s.includes("vig")) r.push("vigia");
+    if (s.includes("relat")) r.push("relator");
+    return r;
+  };
+
+  /* ── Estado guardado en este navegador ──────────────────────────── */
+  const KEY = "entrevistas27:";
+  const load = id => {
+    try { const v = JSON.parse(localStorage.getItem(KEY + id)); if (v && Array.isArray(v.hist)) return v; } catch (e) {}
+    return { hist:[] };
+  };
+  const save = (id, st) => { try { localStorage.setItem(KEY + id, JSON.stringify(st)); } catch (e) {} };
+  const pref = (k, v) => {
+    try { if (v === undefined) return localStorage.getItem(KEY + k); localStorage.setItem(KEY + k, v); } catch (e) {}
+    return null;
+  };
+
+  const $ = id => document.getElementById(id);
+  const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let teamId = null, state = null, block = "all", current = null, viewing = null, lastFollow = -1;
+  let starFirst = pref("star") !== "0";
+
+  /* ── Selector ───────────────────────────────────────────────────── */
+  function renderPick() {
+    const days = $("days");
+    days.textContent = "";
+    DAYS.forEach(d => {
+      const sec = document.createElement("section");
+      sec.className = "day";
+      const h = document.createElement("h2"); h.textContent = d.name; sec.appendChild(h);
+      const ul = document.createElement("ul"); ul.className = "teams";
+      d.teams.forEach(([id, hr]) => {
+        const t = TEAMS[id], st = load(id);
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "team-btn";
+        b.addEventListener("click", () => { location.hash = id; });
+        const n = st.hist.length;
+        const people = t.crew.length === 1 ? "Trabajo individual" : t.crew.length ? `${t.crew.length} integrantes` : "";
+        b.innerHTML = `<span class="hr"></span><span class="nm"></span><span class="prog${n ? " is-on" : ""}"></span>`;
+        b.querySelector(".hr").textContent = hr;
+        b.querySelector(".nm").textContent = t.name;
+        if (people) { const sm = document.createElement("small"); sm.textContent = people; b.querySelector(".nm").appendChild(sm); }
+        b.querySelector(".prog").textContent = n ? `${n} preguntas` : "Sin empezar";
+        li.appendChild(b); ul.appendChild(li);
+      });
+      sec.appendChild(ul); days.appendChild(sec);
+    });
+  }
+
+  /* ── Vista del equipo ───────────────────────────────────────────── */
+  function asked() { return new Set(state.hist.map(h => h.n)); }
+  function counts() {
+    const c = TEAMS[teamId].crew.map(() => 0);
+    state.hist.forEach(h => { if (h.who != null && h.who < c.length) c[h.who]++; });
+    return c;
+  }
+
+  function openTeam(id) {
+    cancelRoll();
+    teamId = id; state = load(id); block = "all"; current = null; viewing = null;
+    const t = TEAMS[id];
+    $("teamName").textContent = t.name;
+    $("teamSlot").textContent = SLOT[id];
+    document.title = `${t.name} · Preguntas de entrevista`;
+    const fl = $("fichaList"); fl.textContent = "";
+    [["Su pregunta", t.q], ["Caso", t.caso], ["Concepto", t.concepto]].forEach(([k, v]) => {
+      if (!v) return;
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v;
+      fl.append(dt, dd);
+    });
+    if (!fl.children.length) { const dd = document.createElement("dd"); dd.textContent = "Sin ficha registrada."; fl.appendChild(dd); }
+    $("ficha").open = false;
+    $("pickView").hidden = true; $("teamView").hidden = false;
+    timer.reset(id); $("timerBtn").hidden = false;
+    const last = state.hist[state.hist.length - 1];
+    if (last) show(last, false); else showEmpty("Toca «Sacar pregunta» para empezar.");
+    renderSide(); renderChips();
+    window.scrollTo(0, 0);
+  }
+
+  function goHome() {
+    cancelRoll();
+    teamId = null; timer.stop(); $("timerBtn").hidden = true;
+    document.title = "Preguntas de entrevista · Geopolítica 1541";
+    $("teamView").hidden = true; $("pickView").hidden = false;
+    renderPick(); window.scrollTo(0, 0);
+  }
+
+  function renderChips() {
+    const wrap = $("chips");
+    wrap.querySelectorAll(".chip").forEach(c => c.remove());
+    const done = asked();
+    const mk = (key, label, color, total, left) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip" + (left === 0 ? " is-done" : "");
+      b.setAttribute("aria-pressed", String(block === key));
+      if (color) { b.style.setProperty("--c", `var(${color})`); const d = document.createElement("span"); d.className = "dot"; b.appendChild(d); }
+      b.appendChild(document.createTextNode(label));
+      const n = document.createElement("span"); n.className = "n"; n.textContent = left;
+      n.title = `${left} de ${total} sin preguntar`; b.appendChild(n);
+      b.addEventListener("click", () => { block = key; renderChips(); });
+      wrap.appendChild(b);
+    };
+    mk("all", "Todas", null, Q.length, Q.filter(q => !done.has(q.n)).length);
+    BLOCKS.forEach(b => {
+      const qs = Q.filter(q => q.block === b.key);
+      mk(b.key, b.name, b.c, qs.length, qs.filter(q => !done.has(q.n)).length);
+    });
+  }
+
+  function renderSide() {
+    const t = TEAMS[teamId], c = counts();
+    const ul = $("crew"); ul.textContent = "";
+    $("crewEmpty").hidden = t.crew.length > 0;
+    t.crew.forEach(([name, role], i) => {
+      const li = document.createElement("li");
+      if (viewing && viewing.who === i) li.className = "is-now";
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = name;
+      const ct = document.createElement("span"); ct.className = "ct" + (c[i] ? "" : " is-zero"); ct.textContent = c[i];
+      li.append(nm, ct);
+      if (role) { const rl = document.createElement("span"); rl.className = "rl"; rl.textContent = role; li.appendChild(rl); }
+      ul.appendChild(li);
+    });
+    const ol = $("hist"); ol.textContent = "";
+    state.hist.slice().reverse().forEach(h => {
+      const q = Q_BY_N[h.n]; if (!q) return;
+      const li = document.createElement("li"); const b = document.createElement("button");
+      b.type = "button"; if (viewing && viewing.n === h.n) b.className = "is-cur";
+      const hn = document.createElement("span"); hn.className = "hn"; hn.textContent = (q.star ? "★" : "") + q.n;
+      const tx = document.createElement("span"); tx.textContent = q.text;
+      if (h.who != null && t.crew[h.who]) { const w = document.createElement("span"); w.className = "hw"; w.textContent = t.crew[h.who][0]; tx.appendChild(w); }
+      b.append(hn, tx);
+      b.addEventListener("click", () => show(h, false));
+      li.appendChild(b); ol.appendChild(li);
+    });
+    $("histEmpty").hidden = state.hist.length > 0;
+    $("histCount").textContent = `${state.hist.length} de ${Q.length}`;
+  }
+
+  // `exclude` solo desempata entre quienes llevan menos preguntas;
+  // con `force` (botón «Otra persona») siempre se excluye.
+  function pickPerson(q, exclude, force) {
+    const crew = TEAMS[teamId].crew;
+    if (!crew.length) return null;
+    let idx = crew.map((_, i) => i);
+    if (q.role) {
+      const withRole = idx.filter(i => rolesOf(crew[i][1]).includes(q.role));
+      if (withRole.length) idx = withRole;
+    }
+    if (force && exclude != null && idx.length > 1) idx = idx.filter(i => i !== exclude);
+    const c = counts();
+    const min = Math.min(...idx.map(i => c[i]));
+    let best = idx.filter(i => c[i] === min);
+    if (exclude != null && best.length > 1) best = best.filter(i => i !== exclude);
+    return rand(best);
+  }
+
+  function showEmpty(msg) {
+    current = null; viewing = null;
+    const card = $("qcard");
+    card.style.removeProperty("--accent"); card.style.removeProperty("--accent-tint");
+    $("qmeta").hidden = true; $("qnote").hidden = true; $("who").hidden = true; $("follow").hidden = true;
+    $("qtext").textContent = msg; $("qtext").classList.add("is-empty");
+  }
+
+  function show(h, animate) {
+    const q = Q_BY_N[h.n], b = BY_KEY[q.block], t = TEAMS[teamId];
+    viewing = h; current = h;
+    const card = $("qcard");
+    card.style.setProperty("--accent", `var(${b.c})`);
+    card.style.setProperty("--accent-tint", `var(${b.t})`);
+    $("qmeta").hidden = false;
+    $("qblock").textContent = b.name;
+    $("qsub").textContent = q.role ? ROLE_NAME[q.role] : q.sub;
+    $("qnum").innerHTML = (q.star ? '<span class="star" title="Imprescindible">★</span>' : "") + q.n;
+    const qt = $("qtext"); qt.classList.remove("is-empty"); qt.textContent = q.text;
+    $("qnote").hidden = !q.note; $("qnoteText").textContent = q.note || "";
+    const person = h.who != null ? t.crew[h.who] : null;
+    $("who").hidden = !person;
+    if (person) {
+      $("whoName").textContent = person[0];
+      $("whoRole").textContent = person[1] || "";
+      $("otherBtn").hidden = t.crew.length < 2;
+    }
+    $("follow").hidden = true; lastFollow = -1;
+    if (animate && !reduced) { card.classList.remove("is-in"); void card.offsetWidth; card.classList.add("is-in"); }
+    renderSide();
+  }
+
+  function draw() {
+    if (!teamId || rollTimer) return;
+    const done = asked();
+    let pool = Q.filter(q => (block === "all" || q.block === block) && !done.has(q.n));
+    if (!pool.length) {
+      const name = block === "all" ? "la guía" : `«${BY_KEY[block].name}»`;
+      toast(`Ya salieron todas las preguntas de ${name}.`);
+      if (block !== "all") { block = "all"; renderChips(); }
+      return;
+    }
+    if (starFirst && pool.some(q => q.star)) pool = pool.filter(q => q.star);
+    const q = rand(pool);
+    const h = { n:q.n, who:pickPerson(q, current ? current.who : null) };
+    state.hist.push(h); save(teamId, state);
+    roll(() => { show(h, true); renderChips(); });
+    if (!timer.running) timer.start();
+  }
+
+  let rollTimer = null;
+  function cancelRoll() {
+    if (!rollTimer) return;
+    clearInterval(rollTimer); rollTimer = null;
+    $("qcard").classList.remove("is-rolling");
+  }
+  function roll(done) {
+    const card = $("qcard");
+    if (reduced) { done(); return; }
+    cancelRoll();
+    card.classList.add("is-rolling");
+    const num = $("qnum"); $("qmeta").hidden = false;
+    const forTeam = teamId, forState = state;
+    let k = 0;
+    rollTimer = setInterval(() => {
+      num.textContent = 1 + Math.floor(Math.random() * Q.length);
+      if (++k >= 7) {
+        cancelRoll();
+        if (teamId === forTeam && state === forState) done();
+      }
+    }, 55);
+  }
+
+  function otherPerson() {
+    if (!viewing || viewing.who == null) return;
+    const q = Q_BY_N[viewing.n];
+    const crew = TEAMS[teamId].crew;
+    if (crew.length < 2) return;
+    // Quita la pregunta a quien la tenía y la pasa a otra persona.
+    const prev = viewing.who; viewing.who = null;
+    let next = pickPerson(q, prev, true);
+    if (next == null || next === prev) next = (prev + 1) % crew.length;
+    viewing.who = next; save(teamId, state); show(viewing, false);
+  }
+
+  function follow() {
+    if (!viewing) { toast("Primero saca una pregunta."); return; }
+    let i; do { i = Math.floor(Math.random() * FOLLOW.length); } while (i === lastFollow && FOLLOW.length > 1);
+    lastFollow = i;
+    $("followText").textContent = FOLLOW[i]; $("follow").hidden = false;
+  }
+
+  function reset() {
+    if (!teamId || !state.hist.length) return;
+    if (!confirm(`¿Borrar las ${state.hist.length} preguntas que ya salieron para «${TEAMS[teamId].name}»?`)) return;
+    cancelRoll();
+    state = { hist:[] }; save(teamId, state); block = "all";
+    showEmpty("Toca «Sacar pregunta» para empezar."); renderSide(); renderChips(); timer.reset(teamId);
+  }
+
+  function wipeAll() {
+    const ids = Object.keys(TEAMS);
+    const total = ids.reduce((n, id) => n + load(id).hist.length, 0);
+    if (!total) { toast("Ya está todo en cero."); return; }
+    const conEquipo = ids.filter(id => load(id).hist.length).length;
+    const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    if (!confirm(`¿Borrar todo y empezar de cero? Se pierden ${pl(total, "pregunta", "preguntas")} de ${pl(conEquipo, "equipo", "equipos")}.`)) return;
+    ids.forEach(id => { try { localStorage.removeItem(KEY + id); } catch (e) {} });
+    renderPick(); window.scrollTo(0, 0);
+    toast("Listo: todo en cero.");
+  }
+
+  /* ── Cronómetro ─────────────────────────────────────────────────── */
+  const timer = (() => {
+    const el = $("timerBtn");
+    let start = 0, acc = 0, iv = null;
+    const fmt = ms => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+    const paint = () => {
+      const ms = acc + (iv ? Date.now() - start : 0);
+      el.textContent = (iv ? "" : "❚❚ ") + fmt(ms);
+      el.classList.toggle("is-warn", ms >= 10 * 60e3 && ms < 12 * 60e3);
+      el.classList.toggle("is-over", ms >= 12 * 60e3);
+    };
+    return {
+      get running() { return !!iv; },
+      start() { if (iv) return; start = Date.now(); iv = setInterval(paint, 500); paint(); },
+      stop() { if (!iv) return; acc += Date.now() - start; clearInterval(iv); iv = null; paint(); },
+      toggle() { iv ? this.stop() : this.start(); },
+      reset() { clearInterval(iv); iv = null; acc = 0; paint(); el.textContent = "00:00"; }
+    };
+  })();
+
+  /* ── Utilidades ─────────────────────────────────────────────────── */
+  let toastT;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-on"), 2600); }
+
+  function applyTheme(v) {
+    if (v === "light" || v === "dark") document.documentElement.setAttribute("data-theme", v);
+    else document.documentElement.removeAttribute("data-theme");
+  }
+  const paintTheme = () => {
+    const dark = (document.documentElement.getAttribute("data-theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+    $("themeBtn").textContent = dark ? "☀️" : "🌙";
+  };
+  applyTheme(pref("theme")); paintTheme();
+  $("themeBtn").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = cur === "dark" ? "light" : "dark";
+    applyTheme(next); pref("theme", next);
+    paintTheme();
+  });
+
+  const fsEl = document.documentElement;
+  const canFs = !!(fsEl.requestFullscreen || fsEl.webkitRequestFullscreen);
+  $("fsBtn").hidden = !canFs;
+  $("fsBtn").addEventListener("click", () => {
+    const on = document.fullscreenElement || document.webkitFullscreenElement;
+    if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl);
+  });
+
+  const paintStar = () => $("starBtn").setAttribute("aria-pressed", String(starFirst));
+  paintStar();
+  $("starBtn").addEventListener("click", () => {
+    starFirst = !starFirst; pref("star", starFirst ? "1" : "0"); paintStar();
+    toast(starFirst ? "Primero salen las preguntas imprescindibles (★)." : "Todas las preguntas salen con la misma probabilidad.");
+  });
+
+  $("homeBtn").addEventListener("click", () => { if (location.hash) history.pushState("", "", location.pathname + location.search); goHome(); });
+  $("drawBtn").addEventListener("click", draw);
+  $("followBtn").addEventListener("click", follow);
+  $("otherBtn").addEventListener("click", otherPerson);
+  $("resetBtn").addEventListener("click", reset);
+  $("wipeBtn").addEventListener("click", wipeAll);
+  $("timerBtn").addEventListener("click", () => timer.toggle());
+
+  document.addEventListener("keydown", e => {
+    if (!teamId || e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea") return;
+    const onControl = tag === "button" || tag === "summary";
+    if (e.key === "ArrowRight" || e.key === "PageDown" || ((e.key === " " || e.key === "Enter") && !onControl)) { e.preventDefault(); draw(); }
+    else if (e.key === "r" || e.key === "R") follow();
+    else if (e.key === "p" || e.key === "P") otherPerson();
+    else if (e.key === "Escape") $("homeBtn").click();
+  });
+
+  function route() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (TEAMS[id]) openTeam(id); else goHome();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
