@@ -468,7 +468,7 @@ details.ficha[open] summary::after{content:"－"}
   function renderPick() {
     const days = $("days");
     days.textContent = "";
-    DAYS.forEach(d => {
+    DAYS.forEach((d, i) => {
       const sec = document.createElement("section");
       sec.className = "day";
       const head = document.createElement("div"); head.className = "day-head";
@@ -478,7 +478,8 @@ details.ficha[open] summary::after{content:"－"}
       w.type = "button"; w.className = "tbtn wipe-day";
       w.title = `Borra las preguntas que ya salieron con los equipos del ${day.toLowerCase()}. Los demás días no se tocan.`;
       w.textContent = "↺ Empezar de cero este día";
-      w.setAttribute("aria-label", `Empezar de cero el ${day.toLowerCase()}`);
+      w.dataset.day = i;
+      w.setAttribute("aria-label", `Empezar de cero este día: ${day.toLowerCase()}`);
       w.addEventListener("click", () => wipeDay(d));
       head.appendChild(w); sec.appendChild(head);
       const ul = document.createElement("ul"); ul.className = "teams";
@@ -720,6 +721,8 @@ details.ficha[open] summary::after{content:"－"}
     if (!confirm(`¿Empezar de cero el ${day.toLowerCase()}? Se pierden ${pl(total, "pregunta", "preguntas")} de ${pl(conEquipo, "equipo", "equipos")} de ese día. Los demás días se quedan como están.`)) return;
     ids.forEach(id => { try { localStorage.removeItem(KEY + id); } catch (e) {} });
     renderPick();
+    const again = document.querySelector(`.wipe-day[data-day="${DAYS.indexOf(d)}"]`);
+    if (again) again.focus();
     toast(`Listo: ${day.toLowerCase()} en cero.`);
   }
 
