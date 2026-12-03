@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c1123f">
+  <meta name="description" content="Los trabajos finales de Geopolítica Internacional · FCA UNAM · Grupo 1541 · 2027-1: wikis y páginas, videos y podcasts, ensayos.">
+  <meta property="og:title" content="Trabajos de Geopolítica 2027-1 · Grupo 1541">
+  <meta property="og:description" content="Wikis, videos, podcasts y ensayos: lo que investigó el grupo 1541 sobre el tablero internacional y los negocios.">
+  <meta property="og:type" content="website">
+  <title>Trabajos de Geopolítica 2027-1 · Grupo 1541 · FCA UNAM</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c1123f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f6f1e6' stroke-width='1.4'/%3E%3Cpath d='M16 5l3 11 11 0-11 3-3 11-3-11-11-3 11 0z' fill='%23f6f1e6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../assets/index27/course27.css">
+  <style>
+    .galeria-head { max-width:50rem; margin-bottom:2rem; }
+    .galeria-head h1 {
+      font-family:var(--display); font-weight:900; letter-spacing:-.03em;
+      font-size:clamp(2.4rem,6vw,4.2rem); line-height:1; margin:.4rem 0 1rem;
+    }
+    .galeria-head h1 em { font-weight:400; color:var(--guinda); }
+
+    .indice { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; margin:0 0 3.4rem; }
+    .indice a {
+      display:flex; align-items:baseline; gap:.8rem; text-decoration:none; color:var(--ink);
+      background:var(--card); border:2px solid var(--edge); border-radius:var(--radius-sm);
+      box-shadow:var(--shadow-xs); padding:.9rem 1.1rem; transition:transform var(--t), box-shadow var(--t);
+    }
+    .indice a:hover { transform:translate(-2px,-2px); box-shadow:var(--shadow-sm); }
+    .indice b { font:900 2rem/1 var(--display); color:var(--guinda); }
+    .indice span { font-weight:700; line-height:1.25; }
+    .indice small { display:block; font:500 .74rem/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:.2rem; }
+
+    .bloque { margin-bottom:4rem; scroll-margin-top:5.5rem; }
+    .bloque > .section-head { margin-bottom:1.6rem; }
+
+    .obras { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); gap:1.6rem; }
+    .obra {
+      display:flex; flex-direction:column; min-width:0; scroll-margin-top:5.5rem;
+      background:var(--card); border:2px solid var(--edge); border-radius:var(--radius);
+      box-shadow:var(--shadow-sm); overflow:hidden;
+    }
+    .obra-media {
+      position:relative; display:block; aspect-ratio:16/10; background:var(--paper-2);
+      border-bottom:2px solid var(--edge); overflow:hidden;
+    }
+    .obra-media img, .obra-media video {
+      display:block; width:100%; height:100%; object-fit:cover; object-position:top center;
+    }
+    .obra-media video { object-fit:contain; background:#0b0f15; }
+    a.obra-media img { transition:transform .35s ease; }
+    a.obra-media:hover img { transform:scale(1.03); }
+    .obra-media .dur {
+      position:absolute; right:.6rem; bottom:.6rem; pointer-events:none;
+      font:600 .74rem/1 var(--mono); letter-spacing:.05em; color:#fff;
+      background:rgba(11,15,21,.82); border-radius:6px; padding:.32rem .45rem;
+    }
+    .obra-media .dur.arriba { top:.6rem; bottom:auto; }
+
+    /* portada de los podcasts sin imagen */
+    .portada-audio {
+      display:flex; flex-direction:column; justify-content:space-between; height:100%;
+      padding:1.2rem 1.3rem; background:var(--ink); color:var(--paper);
+    }
+    .portada-audio .k { font:600 .74rem/1.3 var(--mono); letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
+    .portada-audio strong { font:900 clamp(1.5rem,3vw,1.9rem)/1.05 var(--display); letter-spacing:-.02em; }
+    .portada-audio strong em { font-weight:400; color:#ff8aa0; }
+    .portada-teal { background:var(--teal); color:#fff; }
+    .portada-teal strong em { color:#fff; opacity:.85; }
+    .ondas { display:flex; align-items:center; gap:3px; height:2.6rem; }
+    .ondas i { flex:1; background:currentColor; border-radius:2px; opacity:.85; }
+
+    .obra-body { display:flex; flex-direction:column; flex:1; padding:1.15rem 1.25rem 1.3rem; }
+    .obra-body .pills { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.8rem; }
+    .obra-equipo { font:600 .78rem/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--guinda); margin:0 0 .35rem; }
+    .obra h3 { font-family:var(--display); font-weight:900; font-size:clamp(1.15rem,2.2vw,1.35rem); line-height:1.15; letter-spacing:-.015em; margin:0 0 .6rem; }
+    .obra p.que { color:var(--ink-soft); font-size:.95rem; margin:0 0 .9rem; }
+    .obra audio { width:100%; margin:0 0 .9rem; }
+    .obra details { margin:auto 0 1rem; font-size:.86rem; }
+    .obra details summary { cursor:pointer; font:600 .76rem/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+    .obra details ul { margin:.55rem 0 0; padding-left:1.1rem; color:var(--ink-soft); columns:2; column-gap:1.2rem; }
+    .obra details li { break-inside:avoid; margin-bottom:.15rem; }
+    .obra .autor { margin:auto 0 1rem; font-size:.86rem; color:var(--ink-soft); }
+    .obra .acciones { display:flex; flex-wrap:wrap; gap:.55rem; }
+    .obra .tambien { font-size:.84rem; color:var(--muted); margin:.85rem 0 0; }
+    .obra .tambien a { font-weight:700; }
+
+    @media (max-width:520px) { .obra details ul { columns:1; } }
+    @media print {
+      .obra { break-inside:avoid; box-shadow:none; }
+      .obra video, .obra audio, .indice { display:none; }
+      .obra details > ul { display:block; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir a los trabajos</a>
+
+  <header class="topbar" id="inicio">
+    <a class="brand" href="../index27.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--guinda)"/>
+        <circle cx="16" cy="16" r="10.5" fill="none" stroke="var(--paper)" stroke-width="1.3" opacity=".65"/>
+        <path d="M16 4.5l3.1 11.4L30.5 19l-11.4 3.1L16 33.5 12.9 22.1 1.5 19l11.4-3.1z" fill="var(--paper)"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Geopolítica</strong>
+        <small>FCA · UNAM · 1541</small>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Secciones de la galería">
+      <a href="#paginas">Wikis</a>
+      <a href="#videos">Videos y podcasts</a>
+      <a href="#escritos">Ensayos</a>
+      <a href="../index27.html">Volver al curso</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" type="button" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
+      <button class="icon-btn" id="printBtn" type="button" title="Imprimir esta página" aria-label="Imprimir esta página">🖨</button>
+    </div>
+  </header>
+
+  <main class="section" id="contenido">
+    <div class="wrap">
+      <div class="galeria-head">
+        <p class="kicker">Semestre 2027-1 · Grupo 1541 · Trabajo final</p>
+        <h1>Trabajos de Geopolítica<br><em>2027-1</em></h1>
+        <p class="lead">Cada equipo escogió una tensión del tablero internacional, le hizo una pregunta y la siguió hasta sus fuentes. Afganistán, el estrecho de Ormuz, el Ártico, el Congo, Sudáfrica, los fertilizantes rusos, el aguacate de Michoacán y los centros de datos de Querétaro: esto es lo que encontraron y cómo decidieron contarlo.</p>
+      </div>
+
+      <nav class="indice" aria-label="Formatos">
+        <a href="#paginas"><b>2</b><span>Wikis y páginas<small>Se abren en su sitio</small></span></a>
+        <a href="#videos"><b>7</b><span>Videos y podcasts<small>Se ven y se oyen aquí</small></span></a>
+        <a href="#escritos"><b>3</b><span>Ensayos<small>En PDF</small></span></a>
+      </nav>
+
+      <!-- ═══════════════════════ WIKIS Y PÁGINAS ═══════════════════════ -->
+      <section class="bloque" id="paginas" aria-labelledby="paginasTitle">
+        <div class="section-head">
+          <p class="kicker k-blue">01 · Wikis y páginas</p>
+          <h2 id="paginasTitle">Para recorrer con calma</h2>
+          <p class="lead">Sitios que armaron los equipos, con su línea del tiempo, sus conceptos y sus fuentes. Se abren en una pestaña nueva.</p>
+        </div>
+
+        <div class="obras">
+          <article class="obra" id="tantalias">
+            <a class="obra-media" href="https://seguridad-privada-y-ensamblajes-globales-en-sud-f.ai.studio/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="../assets/trabajos/tantalias.jpg" alt="" loading="lazy" decoding="async">
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-blue">Wiki</span><span class="pill">Con documento PDF</span></div>
+              <p class="obra-equipo">Tantalias</p>
+              <h3>Seguridad pública insuficiente y seguridad privada en Sudáfrica, 2020–2024</h3>
+              <p class="que">Sudáfrica tiene una de las industrias de seguridad privada más grandes del mundo. ¿Por qué las empresas pagan por protegerse por su cuenta y qué pasa cuando la protección contra el delito depende de lo que cada una puede pagar? Con la lente de los ensamblajes de seguridad global de Abrahamsen y Williams.</p>
+              <details>
+                <summary>Integrantes · 4</summary>
+                <ul>
+                  <li>Tere Adriana Camacho Reynoso</li>
+                  <li>Valeria Ruiz Méndez</li>
+                  <li>Emily Grecia Salas García</li>
+                  <li>Grecia Elizabeth Vázquez Patiño</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="https://seguridad-privada-y-ensamblajes-globales-en-sud-f.ai.studio/" target="_blank" rel="noopener noreferrer">Abrir la wiki ↗</a>
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/tantalias_documento.pdf" target="_blank" rel="noopener">El documento · PDF</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra" id="dormilones">
+            <a class="obra-media" href="https://pedro02pteo.github.io/geopolitica/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="../assets/trabajos/dormilones.jpg" alt="" loading="lazy" decoding="async">
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-blue">Página interactiva</span></div>
+              <p class="obra-equipo">Dormilones</p>
+              <h3>Dos fechas, un imperio</h3>
+              <p class="que">La caída de la URSS en 1991 y el 11-S en 2001 como dos pasos de un mismo proceso: el primero dejó a Estados Unidos sin contrapeso; el segundo le dio el pretexto para la guerra preventiva y la acción unilateral. Una línea del tiempo, los conceptos y el documento completo, con buscador.</p>
+              <details>
+                <summary>Integrantes · 4</summary>
+                <ul>
+                  <li>Perla Athziri Coria Rivas</li>
+                  <li>Marisol Mayoral González</li>
+                  <li>Fátima Alejandra Muñoz Oliver</li>
+                  <li>Pedro Rincón Pérez</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="https://pedro02pteo.github.io/geopolitica/" target="_blank" rel="noopener noreferrer">Abrir la página ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════ VIDEOS Y PODCASTS ═══════════════════════ -->
+      <section class="bloque" id="videos" aria-labelledby="videosTitle">
+        <div class="section-head">
+          <p class="kicker k-teal">02 · Videos y podcasts</p>
+          <h2 id="videosTitle">Para ver y para oír</h2>
+          <p class="lead">Dale play aquí mismo o descarga el archivo para llevártelo. Cada uno trae su documento en PDF, con la pregunta, el estado del arte y las referencias.</p>
+        </div>
+
+        <div class="obras">
+          <article class="obra" id="cpdi">
+            <div class="obra-media">
+              <video controls preload="none" poster="../assets/trabajos/cpdi.jpg" src="../assets/trabajos/archivos/cpdi_talibanes-y-derechos-de-las-mujeres.mp4"></video>
+              <span class="dur arriba">14:20</span>
+            </div>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Podcast</span></div>
+              <p class="obra-equipo">Comité de Protección de los Derechos Internacionales</p>
+              <h3>El gobierno talibán, los derechos de las mujeres y la diplomacia de Afganistán desde 2021</h3>
+              <p class="que">Sin mujeres en la escuela, el trabajo y la vida pública no hay reconocimiento internacional, y sin reconocimiento Afganistán queda fuera del sistema financiero. Rusia, China y los vecinos negocian con el régimen, pero por seguridad y recursos, no por una aceptación plena.</p>
+              <details>
+                <summary>Integrantes · 8</summary>
+                <ul>
+                  <li>María Fernanda Cárdenas Marmolejo</li>
+                  <li>Raquel Izabella Flamenco Aguirre</li>
+                  <li>Regina Galindo Hernández</li>
+                  <li>Carolina Huerta Loredo</li>
+                  <li>Natalia Pantoja González</li>
+                  <li>Fernanda Paola Pérez Pineda</li>
+                  <li>Mariana Mariel Remigio Zetina</li>
+                  <li>Marcelo Uribe Chávez</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/cpdi_documento.pdf" target="_blank" rel="noopener">El documento · PDF</a>
+                <a class="btn btn-ghost btn-small" href="https://www.youtube.com/watch?v=2ceC1855Xxw" target="_blank" rel="noopener noreferrer">Verlo en YouTube ↗</a>
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/cpdi_talibanes-y-derechos-de-las-mujeres.mp4" download>Descargar MP4 · 33 MB</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra" id="navegantes-de-ormuz">
+            <div class="obra-media">
+              <video controls preload="none" poster="../assets/trabajos/navegantes-de-ormuz.jpg" src="../assets/trabajos/archivos/navegantes-de-ormuz_estrecho-de-ormuz.mp4"></video>
+              <span class="dur arriba">8:46</span>
+            </div>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Video-podcast</span></div>
+              <p class="obra-equipo">Navegantes de Ormuz</p>
+              <h3>El embudo más caro del mundo</h3>
+              <p class="que">Por el estrecho de Ormuz pasa cerca de una quinta parte del petróleo que consume el mundo y del gas natural licuado que se comercia, y los oleoductos de tierra no alcanzan para sustituirlo. Cuando sube la tensión, suben los seguros por riesgo de guerra, las navieras cambian de ruta y el costo llega a los precios.</p>
+              <details>
+                <summary>Integrantes · 2</summary>
+                <ul>
+                  <li>Karol Iraís López Cervantes</li>
+                  <li>Daniela Osorio Medina</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/navegantes-de-ormuz_documento.pdf" target="_blank" rel="noopener">El documento · PDF</a>
+                <a class="btn btn-ghost btn-small" href="https://youtu.be/OZjFkyZfQX8" target="_blank" rel="noopener noreferrer">Verlo en YouTube ↗</a>
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/navegantes-de-ormuz_estrecho-de-ormuz.mp4" download>Descargar MP4 · 28 MB</a>
+              </div>
+              <p class="tambien">Otro equipo también fue a Ormuz, desde México: <a href="#escuadron">Escuadrón desarme de bombas ↓</a></p>
+            </div>
+          </article>
+
+          <article class="obra" id="escuadron">
+            <div class="obra-media">
+              <div class="portada-audio" aria-hidden="true">
+                <span class="k">Podcast · Escuadrón desarme de bombas</span>
+                <div class="ondas"></div>
+                <strong>Ormuz, la energía <em>y lo que le cuesta a México</em></strong>
+              </div>
+              <span class="dur arriba">13:45</span>
+            </div>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Podcast</span></div>
+              <p class="obra-equipo">Escuadrón desarme de bombas</p>
+              <h3>El interés de Estados Unidos por el estrecho de Ormuz y los costos para México, 2026</h3>
+              <p class="que">Ormuz es un punto de estrangulamiento: un paso angosto que pesa mucho más que su tamaño. ¿Cómo altera el interés de Estados Unidos por controlarlo el mercado internacional de la energía, y cuánto de eso termina en los costos de México?</p>
+              <audio controls preload="none" src="../assets/trabajos/archivos/escuadron_estrecho-de-ormuz-mexico.m4a">
+                <a href="../assets/trabajos/archivos/escuadron_estrecho-de-ormuz-mexico.m4a">Descargar el podcast</a>
+              </audio>
+              <details>
+                <summary>Integrantes · 7</summary>
+                <ul>
+                  <li>Luis Arturo Anguiano Alquicira</li>
+                  <li>Rosa Itzel Dámaso Paz</li>
+                  <li>Juan Pablo Alfonso Dionicio Ocampo</li>
+                  <li>Emiliano González Agustín</li>
+                  <li>Ecker Ricardo Marmolejo Rentería</li>
+                  <li>Emilio Medina Quiroz</li>
+                  <li>Fátima Tinajero Zambrano</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/escuadron_documento.pdf" target="_blank" rel="noopener">El documento · PDF</a>
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/escuadron_estrecho-de-ormuz-mexico.m4a" download>Descargar audio · 7 MB</a>
+              </div>
+              <p class="tambien">Y la mirada logística de <a href="#navegantes-de-ormuz">Navegantes de Ormuz ↑</a></p>
+            </div>
+          </article>
+
+          <article class="obra" id="geopoloboings">
+            <div class="obra-media">
+              <video controls preload="none" poster="../assets/trabajos/geopoloboings.jpg" src="../assets/trabajos/archivos/geopoloboings_fertilizantes-mexico.mp4"></video>
+              <span class="dur arriba">16:43</span>
+            </div>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Video</span></div>
+              <p class="obra-equipo">Geopoloboings</p>
+              <h3>Guerra Rusia-Ucrania, sanciones y fertilizantes en México, 2022–2023</h3>
+              <p class="que">Los fertilizantes rusos no fueron sancionados, pero los bancos, los seguros y la incertidumbre frenaron su comercio. ¿Cómo les llegó ese golpe a los productores agrícolas de México, sobre todo a los pequeños, y qué abastecimiento y qué producción nacional reducirían esa exposición?</p>
+              <details>
+                <summary>Integrantes · 8</summary>
+                <ul>
+                  <li>Paula Irais Barrios Arellano</li>
+                  <li>Ángel Adrián Jaramillo Bolaños</li>
+                  <li>Valentina Lemus Aguilar</li>
+                  <li>Diego Fidel Mandujano Sánchez</li>
+                  <li>Diego Alejandro Mendoza Rojas</li>
+                  <li>Gabriel Rivera Jiménez</li>
+                  <li>Emilio Salgado Torres</li>
+                  <li>Valentina Viñas Flemate</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/geopoloboings_documento.pdf" target="_blank" rel="noopener">El documento · PDF</a>
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/geopoloboings_fertilizantes-mexico.mp4" download>Descargar MP4 · 41 MB</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra" id="de-la-l-a-la-m">
+            <div class="obra-media">
+              <video controls preload="none" poster="../assets/trabajos/de-la-l-a-la-m.jpg" src="../assets/trabajos/archivos/de-la-l-a-la-m_aguacate-y-limon.mp4"></video>
+              <span class="dur arriba">15:14</span>
+            </div>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Podcast</span></div>
+              <p class="obra-equipo">De la «L» a la «M»</p>
+              <h3>Aguacate, limón y la economía mexicana después de la designación terrorista de 2025</h3>
+              <p class="que">En 2025 Estados Unidos designó organización terrorista a La Nueva Familia Michoacana. Pagar una extorsión ahora es un riesgo penal con alcance fuera de su territorio, en una cadena que exporta casi 4,700 millones de dólares al año y vende casi todo a un solo cliente.</p>
+              <details>
+                <summary>Integrantes · 5</summary>
+                <ul>
+                  <li>Fernanda Daniela Calzada Fuentes</li>
+                  <li>Ángel Azael Flores Castillo</li>
+                  <li>Ximena Yatzel Maldonado Martínez</li>
+                  <li>Camila Rebeca Muñoz Montalvo</li>
+                  <li>Maura Zoé Ochoa Munguía</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/de-la-l-a-la-m_documento.pdf" target="_blank" rel="noopener">El documento · PDF</a>
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/de-la-l-a-la-m_aguacate-y-limon.mp4" download>Descargar MP4 · 42 MB</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra" id="hijos-de-la-globalizacion">
+            <div class="obra-media">
+              <video controls preload="none" poster="../assets/trabajos/hijos-de-la-globalizacion.jpg" src="../assets/trabajos/archivos/hijos-de-la-globalizacion_eeuu-israel.mp4"></video>
+              <span class="dur arriba">25:06</span>
+            </div>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Podcast</span></div>
+              <p class="obra-equipo">Los hijos de la Globalización</p>
+              <h3>Estados Unidos e Israel: interdependencia armada, 2023–2026</h3>
+              <p class="que">Cómo financia y sostiene Estados Unidos militarmente a Israel —ayuda financiera, venta de armas y acuerdos bilaterales— y qué consecuencias legales y geopolíticas tiene ese apoyo. Con Farrell y Newman para leer el poder que da estar en el centro de la red.</p>
+              <details>
+                <summary>Integrantes · 7</summary>
+                <ul>
+                  <li>Estrella Guadalupe Cazañas López</li>
+                  <li>Gala Sofía Escalante Díaz</li>
+                  <li>Renata José Olvera</li>
+                  <li>Ximena López Patoni Pérez</li>
+                  <li>Alejandra Martínez Núñez</li>
+                  <li>Celia Fernanda Ojeda Bautista</li>
+                  <li>Andrés Alejandro Vázquez Salas</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/hijos-de-la-globalizacion_documento.pdf" target="_blank" rel="noopener">El documento · PDF</a>
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/hijos-de-la-globalizacion_eeuu-israel.mp4" download>Descargar MP4 · 44 MB</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra" id="agentes-del-cambio">
+            <div class="obra-media">
+              <div class="portada-audio portada-teal" aria-hidden="true">
+                <span class="k">Podcast · Los agentes del cambio</span>
+                <div class="ondas"></div>
+                <strong>Centros de datos en Querétaro: <em>el agua y la luz</em></strong>
+              </div>
+              <span class="dur arriba">14:55</span>
+            </div>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Podcast</span></div>
+              <p class="obra-equipo">Los agentes del cambio</p>
+              <h3>Centros de datos de IA en Querétaro: infraestructura, agua y electricidad</h3>
+              <p class="que">Desde 2024 Querétaro atrae centros de datos para la inteligencia artificial mientras sus habitantes viven recortes de agua y de luz. ¿Se pone el crecimiento de los servidores por encima de las necesidades básicas? Con el imperio informal de Hobsbawm como lente.</p>
+              <audio controls preload="none" src="../assets/trabajos/archivos/agentes-del-cambio_centros-de-datos-queretaro.mp3">
+                <a href="../assets/trabajos/archivos/agentes-del-cambio_centros-de-datos-queretaro.mp3">Descargar el podcast</a>
+              </audio>
+              <details>
+                <summary>Integrantes · 3</summary>
+                <ul>
+                  <li>André Eduardo Moncada Salazar</li>
+                  <li>Fátima Pacheco Hernández</li>
+                  <li>Camila Perales Maldonado</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/agentes-del-cambio_documento.pdf" target="_blank" rel="noopener">El documento · PDF</a>
+                <a class="btn btn-ghost btn-small" href="../assets/trabajos/archivos/agentes-del-cambio_centros-de-datos-queretaro.mp3" download>Descargar MP3 · 14 MB</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════ ENSAYOS ═══════════════════════════ -->
+      <section class="bloque" id="escritos" aria-labelledby="escritosTitle">
+        <div class="section-head">
+          <p class="kicker k-plum">03 · Ensayos</p>
+          <h2 id="escritosTitle">Para leer de principio a fin</h2>
+          <p class="lead">Trabajos escritos, en PDF.</p>
+        </div>
+
+        <div class="obras">
+          <article class="obra" id="geopoliticos">
+            <a class="obra-media" href="../assets/trabajos/archivos/geopoliticos_ensayo-artico.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="../assets/trabajos/geopoliticos.jpg" alt="" loading="lazy" decoding="async">
+              <span class="dur">PDF · 11 pp.</span>
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-plum">Ensayo</span></div>
+              <p class="obra-equipo">Geopolíticos</p>
+              <h3>La competencia entre Estados Unidos y Rusia en el Ártico y su impacto en el comercio global</h3>
+              <p class="que">El deshielo abre rutas y reservas que antes estaban bajo el hielo. Groenlandia, la Ruta Marítima del Norte y la alianza de Rusia con China: mientras el mundo mira a Ormuz, en el Ártico se reacomoda el poder político y económico.</p>
+              <details>
+                <summary>Integrantes · 6</summary>
+                <ul>
+                  <li>Natalia Briones Martínez</li>
+                  <li>Miguel Ángel Escalera Cruz</li>
+                  <li>Arturo González Castro</li>
+                  <li>Julia Regina Reyes López</li>
+                  <li>Gerardo Manuel Rosales González</li>
+                  <li>Daniel Paul Zamorano Brito</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="../assets/trabajos/archivos/geopoliticos_ensayo-artico.pdf" target="_blank" rel="noopener">Leer el ensayo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra" id="congo">
+            <a class="obra-media" href="../assets/trabajos/archivos/bretaudeau-happi-cureno_congo.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="../assets/trabajos/bretaudeau-happi-cureno.jpg" alt="" loading="lazy" decoding="async">
+              <span class="dur">PDF · 15 pp.</span>
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-plum">Ensayo</span></div>
+              <p class="obra-equipo">Bretaudeau, Cureño y Happi</p>
+              <h3>Kun Hou Mining, las potencias extranjeras y el conflicto armado en la República Democrática del Congo, 2015–2025</h3>
+              <p class="que">Cobalto, cobre, oro y coltán en el subsuelo, y casi ocho de cada diez congoleños en la pobreza. Cómo la extracción de las multinacionales y la intervención de potencias extranjeras financian el conflicto en el este del país y qué les deja a las comunidades locales.</p>
+              <details>
+                <summary>Integrantes · 3</summary>
+                <ul>
+                  <li>Lianet Melba Sabine Bretaudeau</li>
+                  <li>Carla Cureño Benítez</li>
+                  <li>Jana Happi Sipowo</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="../assets/trabajos/archivos/bretaudeau-happi-cureno_congo.pdf" target="_blank" rel="noopener">Leer el ensayo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra" id="geopolitica-y-arte">
+            <a class="obra-media" href="../assets/trabajos/archivos/saucedo-salazar_geopolitica-y-arte.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="../assets/trabajos/saucedo-salazar.jpg" alt="" loading="lazy" decoding="async">
+              <span class="dur">PDF · 15 pp.</span>
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-plum">Ensayo</span><span class="pill">Individual</span></div>
+              <p class="obra-equipo">Arturo David Saucedo Salazar</p>
+              <h3>¿Por qué la geopolítica y el arte tienen que ir de la mano?</h3>
+              <p class="que">De System of a Down y el genocidio armenio a Roger Waters y Macklemore frente a Palestina: las posturas geopolíticas de los artistas de la industria musical de 1970 a 2026, y qué repercusiones pueden tener en la industria.</p>
+              <p class="autor">Trabajo individual.</p>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="../assets/trabajos/archivos/saucedo-salazar_geopolitica-y-arte.pdf" target="_blank" rel="noopener">Leer el ensayo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <p style="margin-top:1rem">
+        <a class="btn btn-ghost" href="../index27.html">← Volver a la página del curso</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-grid">
+      <p>
+        <strong>Geopolítica Internacional Aplicada a los Negocios Internacionales</strong>
+        Licenciatura en Negocios Internacionales · Facultad de Contaduría y Administración · UNAM
+      </p>
+      <p>
+        <strong>Grupo 1541 · Semestre 2027-1</strong>
+        <a href="../index27.html#profesor">Dr. Jorge Cardiel Herrera</a> · <a href="mailto:semsocan2019@gmail.com">semsocan2019@gmail.com</a><br>
+        <span class="updated">Cada trabajo es de su equipo: cítalo con sus nombres.</span>
+      </p>
+      <a class="to-top" href="#inicio" aria-label="Volver al inicio">↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/index27/course27.js"></script>
+  <script>
+    (function () {
+      /* Ondas de las portadas de podcast: alturas fijas, sin azar. */
+      document.querySelectorAll(".ondas").forEach(function (ondas, n) {
+        for (var i = 0; i < 48; i++) {
+          var h = 18 + Math.round(70 * Math.abs(Math.sin(i * 0.55 + n * 1.7) * Math.cos(i * 0.21 + n)));
+          var barra = document.createElement("i");
+          barra.style.height = h + "%";
+          ondas.appendChild(barra);
+        }
+      });
+
+      /* Solo suena uno a la vez. */
+      var medios = document.querySelectorAll("audio, video");
+      medios.forEach(function (m) {
+        m.addEventListener("play", function () {
+          medios.forEach(function (otro) { if (otro !== m) otro.pause(); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

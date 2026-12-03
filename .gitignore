@@ -14,3 +14,5 @@ __pycache__/
 !assets/presentations/*.pdf
 # ...y los PDF de los esquemas de lectura
 !lecturas/**/*.pdf
+# ...y los trabajos finales escritos de la galería
+!assets/trabajos/archivos/*.pdf

@@ -2739,3 +2739,36 @@ html.regreso-stage-on{overflow:hidden}
 /* La brújula se imprime sola, en una hoja horizontal. */
 @page regreso{size:landscape;margin:10mm}
 .regreso-sheet{page:regreso}
+
+/* ── Sesión 29 · cierre del curso y la galería de trabajos finales ─────── */
+.link-card{
+  display:block;margin-bottom:1.6rem;padding:clamp(1.15rem,2.4vw,1.7rem);
+  background:var(--card);border:2px solid var(--edge);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);color:inherit;text-decoration:none;
+  transition:transform var(--t),box-shadow var(--t);
+}
+.link-card:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow);color:inherit}
+.link-card h3{margin:.9rem 0 .5rem;font-family:var(--display);font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:900;letter-spacing:-.02em}
+.link-card p{color:var(--ink-soft)}
+.link-card p:last-child{margin-bottom:0}
+.link-card .go{font-family:var(--display);font-weight:900;color:var(--guinda)}
+.link-card.is-red{border-color:var(--guinda)}
+
+.cierre-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3rem);align-items:start}
+.cierre-carta h2{font-family:var(--display);font-weight:900;letter-spacing:-.03em;font-size:clamp(2.2rem,5.4vw,3.8rem);line-height:1;margin:.4rem 0 1.2rem}
+.cierre-carta h2 em{font-weight:400;color:var(--guinda)}
+.cierre-carta p{max-width:40rem}
+.cierre-firma{margin-top:1.4rem;padding-top:1rem;border-top:2px dashed var(--line);color:var(--ink-soft)}
+.cierre-firma b{display:inline-block;margin-top:.4rem;font-family:var(--display);color:var(--ink)}
+.cierre-galeria{position:sticky;top:6rem;background:var(--tint-red)}
+.cierre-cifras{font:600 .82rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.2rem 0 1rem}
+.cierre-cifras b{font:900 2.2rem/1 var(--display);letter-spacing:-.02em;color:var(--guinda);margin-right:.3rem}
+.cierre-cifras b + b{margin-left:1rem}
+.cierre-equipos{list-style:none;margin:0 0 1.2rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.cierre-equipos li{font:600 .78rem/1 var(--sans);background:var(--card);border:1.5px solid var(--edge);border-radius:999px;padding:.38rem .7rem;color:var(--ink)}
+@media (max-width:860px){
+  .cierre-grid{grid-template-columns:1fr}
+  .cierre-galeria{position:static}
+}
+@media print{ .cierre-galeria{position:static} }
+.arch-hero h1 em{font-weight:400;color:var(--guinda)}
